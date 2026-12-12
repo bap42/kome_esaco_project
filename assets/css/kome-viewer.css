@@ -1,0 +1,123 @@
+.product-media {
+  min-width: 0;
+}
+
+.product-media [hidden] {
+  display: none !important;
+}
+
+.media-switch {
+  display: flex;
+  gap: 0.2rem;
+  width: fit-content;
+  margin: 0 0 12px auto;
+  padding: 3px;
+  border: 1px solid #dcd0c1;
+  background: #f0e9df;
+  border-radius: 100px;
+}
+
+.media-switch button,
+.viewer-actions button {
+  color: #312820;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.media-switch button {
+  min-height: 36px;
+  padding: 5px 16px;
+  border: 0;
+  background: transparent;
+  border-radius: 100px;
+}
+
+.media-switch button[aria-pressed="true"] {
+  color: #fff;
+  background: #302722;
+}
+
+.viewer-shell {
+  background: radial-gradient(ellipse at center, #f8f0e4 0%, #e8dbcc 66%, #ddd0c2 100%);
+}
+
+.viewer-stage {
+  position: relative;
+  height: clamp(310px, 33vw, 475px);
+  display: grid;
+  place-items: center;
+}
+
+.viewer-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  grid-area: 1 / 1;
+  cursor: grab;
+}
+
+.viewer-stage canvas:active {
+  cursor: grabbing;
+}
+
+.viewer-status {
+  grid-area: 1 / 1;
+  margin: 0;
+  padding: 1rem 2rem;
+  color: #51453c;
+  text-align: center;
+  font-size: 13px;
+}
+
+.viewer-status:empty {
+  padding: 0;
+  pointer-events: none;
+}
+
+.viewer-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 0 14px 14px;
+}
+
+.viewer-help {
+  font-size: 11px;
+  color: #55483f;
+  margin: 0;
+}
+
+.viewer-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.viewer-actions button {
+  min-width: 34px;
+  min-height: 34px;
+  padding: 0 8px;
+  border: 1px solid #c8b7a5;
+  border-radius: 5px;
+  background: #fcf8f2;
+}
+
+.viewer-actions button:hover {
+  background: #fff;
+  border-color: #9c806b;
+}
+
+.product-media button:focus-visible,
+.viewer-stage canvas:focus-visible {
+  outline: 2px solid #a91621;
+  outline-offset: -2px;
+}
+
+@media (max-width: 760px) {
+  .product-media { order: 2; }
+  .media-switch { margin-left: 0; }
+}
